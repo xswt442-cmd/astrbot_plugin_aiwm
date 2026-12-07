@@ -62,7 +62,7 @@ def test_category_from_market_list():
     """填错不影响安装，只是详情页的分类标签不对。"""
     matched = re.search(r"^category:\s*(\S+)", _metadata(), re.MULTILINE)
     assert matched, "metadata.yaml 里找不到 category"
-    assert matched.group(1) == "娱乐"
+    assert matched.group(1) == "entertainment"
 
 
 def test_icon_at_root_and_small():
