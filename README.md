@@ -1,5 +1,6 @@
 <div align="center">
   <img src="logo.png" alt="爱完美" width="128">
+  <p><a href="https://github.com/xswt442-cmd/astrbot_plugin_aiwm/tree/main/logo/">Logo 定稿资源</a></p>
 </div>
 
 # 爱完美
