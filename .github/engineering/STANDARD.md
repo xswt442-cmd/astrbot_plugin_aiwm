@@ -40,7 +40,7 @@
 ## 5. 版本与发版
 
 - 版本号在 `metadata.yaml`（带 `v` 前缀）、`pyproject.toml`、`uv.lock` 三处一致。
-- 发布包由 `git archive` 生成，内容由 `.gitattributes` 的 `export-ignore` 决定；`logo.png` 不排除，市场用它作图标。换图标直接替换该文件。
+- 发布包由 `git archive` 生成，内容由 `.gitattributes` 的 `export-ignore` 决定；`logo.png` 不排除，市场用它作图标。换图标时按 `docs/RELEASING.md` 的图标流程重新生成该文件。
 - Tag 与 Release 发布后不修改。需要修正时发布新版本号。
 - 操作步骤见 `docs/RELEASING.md`。
 

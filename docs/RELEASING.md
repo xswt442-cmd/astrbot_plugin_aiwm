@@ -116,15 +116,14 @@ v0.1.2 与 v0.1.3 就只推了标签，Releases 页面停在 v0.1.1。
 
 规格是 256×256、RGB 无 alpha。
 
-**换图标时先替换 `logo/artwork/aiwm-logo-1024.png`，再生成根目录的 256×256
-`logo.png`。** 缩放到 92% 可让皇冠尖角在圆形裁切下不被切掉，并处理方形底色。
-`.gitattributes` 将 `logo/` 排除出 `git archive`，根目录兼容文件仍会进入发布包。
+**换图标时先替换 `logo/artwork/aiwm-logo-1024.png`，再运行 `python test/做图标.py`
+生成根目录的 256×256 `logo.png`。** 脚本使用 LANCZOS 缩放整图，保留原背景。
 
 `test/做图标.py` 需要 Pillow，它不在 `requirements.txt` 里——那是给 AstrBot
 装的运行时清单，而做图标是手工操作。
 
-高清源图与派生文件只用于改图标，装插件用不上。`.gitattributes` 里的
-`logo/** export-ignore` 让它不进 `git archive` 出的发布包，仓库里照常留着。
+`.gitattributes` 中的 `logo/** export-ignore` 将高清定稿和派生文件排除出发布包。
+根目录的 `logo.png` 仍随插件发布。
 
 要看发布包会带哪些文件：
 

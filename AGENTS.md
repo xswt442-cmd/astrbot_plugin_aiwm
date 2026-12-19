@@ -12,7 +12,7 @@
 - 网络请求只用 `aiohttp`。
 - 数据落在 `data/plugin_data/aiwm/`，不写插件目录。
 - 凭据不进日志、不进异常消息、不进提交。解绑时删除文件。
-- **图标必须是根目录 `logo.png`**，文件名与位置由 AstrBot 硬编码。高清定稿保存在 `logo/artwork/`，根文件由 256px 版本生成；`.gitattributes` 将 `logo/` 排除出插件发布包。
+- **图标必须是根目录 `logo.png`**，文件名与位置由 AstrBot 硬编码。`test/做图标.py` 直接读取 `logo/artwork/aiwm-logo-1024.png` 生成 256px RGB 版本；`.gitattributes` 将 `logo/` 排除出插件发布包。
 
 ## config 必须可省
 

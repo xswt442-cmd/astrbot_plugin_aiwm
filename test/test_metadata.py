@@ -97,15 +97,15 @@ def test_icon_size_and_mode():
     assert color_type == 2, f"logo.png 的色彩类型是 {color_type}，应为 2（RGB 无 alpha）"
 
 
-def test_no_icon_source_in_repo():
-    """`logo.png` 是仓库里唯一要发的图，源图不进版本库。
+def test_canonical_logo_source_exists():
+    """高清定稿保存在 `logo/artwork/`，由 `test/做图标.py` 生成根目录图标。
 
     AstrBot 只认根目录的 `logo.png`（`star_manager` 里的 `logo_fname`），
-    换图标直接替换这个文件；`test/做图标.py` 留着生成用，需要时把源图
-    放回 `icon/` 再跑。
+    高清定稿不进入发布包。
     """
-    assert (REPO_ROOT / "logo.png").exists()
-    assert not (REPO_ROOT / "icon").exists(), "源图目录不该再进仓库"
+    master = REPO_ROOT / "logo" / "artwork" / "aiwm-logo-1024.png"
+    assert master.exists(), "缺 1024px 图标定稿"
+    assert not (REPO_ROOT / "icon").exists(), "旧的 icon/ 目录不应恢复"
 
 
 def test_astrbot_range_sane():
